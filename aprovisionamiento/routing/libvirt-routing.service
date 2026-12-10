@@ -1,0 +1,14 @@
+[Unit]
+Description=Routing entre bridges libvirt
+After=libvirtd.service network-online.target
+Wants=network-online.target
+Requires=libvirtd.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 60); do [ "$(virsh net-list --name 2>/dev/null | grep -cE "hq-servidores|ben-coa-servidores|nube-app|ben-cor-servidores")" -ge 4 ] && exit 0; sleep 1; done; exit 1'
+ExecStart=/usr/local/sbin/libvirt-routing.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

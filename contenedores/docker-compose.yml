@@ -1,0 +1,34 @@
+services:
+  tienda-web:
+    image: nginx:alpine
+    user: "10001:10001"
+    ports:
+      - "80:8080"
+    volumes:
+      - tienda-datos:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+
+  db:
+    image: mariadb:latest
+    environment:
+      MYSQL_DATABASE: tienda
+      MYSQL_USER: tienda
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets:
+      - db_password
+      - db_root_password
+    volumes:
+      - db-datos:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  tienda-datos:
+  db-datos:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  db_root_password:
+    file: ./secrets/db_root_password.txt

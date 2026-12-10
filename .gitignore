@@ -1,0 +1,14 @@
+# Discos de máquinas virtuales e ISOs
+*.qcow2
+*.iso
+*.img
+
+# Secretos y configuraciones locales
+secrets/
+.env
+*.key
+*.pem
+
+# Respaldos y temporales
+*.tar.gz
+*.log
